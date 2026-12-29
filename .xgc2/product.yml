@@ -1,0 +1,47 @@
+apt:
+  depends:
+  - ros-noetic-urdf
+  distribution: focal
+  install:
+  - ros-noetic-xgc-go2-description
+  package_architectures:
+    ros-noetic-xgc-go2-description:
+    - amd64
+    - arm64
+  packages:
+  - ros-noetic-xgc-go2-description
+groups:
+- ros1
+- robot
+- description
+id: xgc-ros-noetic-go2-description
+kind: ros1-apt
+name: Unitree Go2 Description (Noetic)
+ownership:
+  paths:
+  - /opt/ros/noetic/share/go2_description
+release:
+  apt_versions:
+    focal: 0.1.0-4
+  ci_workflow: ci.yml
+  ref: noetic
+  repository: XGroundControl/xgc-go2-description
+  workflow: release.yml
+ros:
+  distro: noetic
+  packages:
+  - go2_description
+schema: xgc2.product.v1
+summary: Unitree Go2 visual description for ROS Noetic.
+usage:
+  install: 'sudo apt update
+
+    sudo apt install ros-noetic-xgc-go2-description
+
+    '
+  smoke_test: 'rospack find go2_description
+
+    test -f /opt/ros/noetic/share/go2_description/urdf/go2_visual.urdf
+
+    '
+version: 0.1.0-4
